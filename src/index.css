@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@layer utilities {
+  .bg-surface-default {
+    background-color: #F4F0EB;
+  }
+  .bg-surface-dark {
+    background-color: #EFE7DC;
+  }
+  .bg-surface-white {
+    background-color: #FFFFFF;
+  }
+  .bg-brand-primary {
+    background-color: #FF820C;
+  }
+  .text-primary {
+    color: #212121;
+  }
+  .text-secondary {
+    color: #757575;
+  }
+  .text-brand-primary {
+    color: #FF820C;
+  }
+  .text-invert {
+    color: #FFFFFF;
+  }
+  .bg-brand-primary-light {
+    background-color: rgba(255, 130, 12, 0.2);
+  }
+  .backdrop-blur-xl {
+    backdrop-filter: blur(16px);
+  }
+  .font-h1 {
+    font-family: "SF Pro", -apple-system, sans-serif;
+    font-weight: 650;
+    font-size: 32px;
+    line-height: 40px;
+  }
+  .font-h2 {
+    font-family: "SF Pro", -apple-system, sans-serif;
+    font-weight: 650;
+    font-size: 20px;
+    line-height: 1.5em;
+  }
+  .font-title {
+    font-family: "SF Pro", -apple-system, sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 22px;
+  }
+  .font-body {
+    font-family: "SF Pro", -apple-system, sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .font-body-bold {
+    font-family: "SF Pro", -apple-system, sans-serif;
+    font-weight: 590;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .font-body-large {
+    font-family: "SF Pro", -apple-system, sans-serif;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 26px;
+  }
+  .font-caption {
+    font-family: "SF Pro", -apple-system, sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 22px;
+  }
+}

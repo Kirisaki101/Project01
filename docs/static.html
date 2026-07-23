@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Figma Demo</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --surface-default: #F4F0EB;
+      --surface-dark: #EFE7DC;
+      --surface-white: #FFFFFF;
+      --brand-primary: #FF820C;
+      --brand-primary-light: rgba(255, 130, 12, 0.2);
+      --primary: #212121;
+      --secondary: #757575;
+      --invert: #FFFFFF;
+    }
+    
+    body {
+      font-family: "SF Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--surface-default);
+      min-height: 100vh;
+    }
+    
+    .page-container {
+      max-width: 375px;
+      margin: 0 auto;
+      background-color: var(--surface-default);
+      min-height: 100vh;
+      position: relative;
+    }
+    
+    .page {
+      display: none;
+    }
+    
+    .page.active {
+      display: block;
+    }
+    
+    /* Header */
+    .header {
+      background-color: var(--surface-white);
+      padding: 16px;
+    }
+    
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    
+    .header-title {
+      font-size: 32px;
+      font-weight: 650;
+      color: var(--primary);
+    }
+    
+    .header-title-small {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--secondary);
+      margin-top: 4px;
+    }
+    
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--brand-primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 590;
+      color: var(--brand-primary);
+    }
+    
+    .shopping-bag {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: var(--brand-primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .search-box {
+      position: relative;
+    }
+    
+    .search-input {
+      width: 100%;
+      padding: 12px 16px 12px 48px;
+      border-radius: 32px;
+      border: none;
+      background-color: var(--surface-dark);
+      font-size: 16px;
+      color: var(--primary);
+    }
+    
+    .search-input::placeholder {
+      color: var(--secondary);
+    }
+    
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 20px;
+      height: 20px;
+    }
+    
+    /* Banner */
+    .banner {
+      margin-top: 16px;
+      border-radius: 16px;
+      overflow: hidden;
+      height: 192px;
+      position: relative;
+      background: linear-gradient(135deg, #8BC34A 0%, #689F38 100%);
+    }
+    
+    .banner-content {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+    }
+    
+    .banner-title {
+      font-size: 28px;
+      font-weight: 650;
+      color: var(--invert);
+      margin-bottom: 8px;
+    }
+    
+    .banner-btn {
+      padding: 8px 24px;
+      background-color: var(--brand-primary);
+      color: var(--invert);
+      border: none;
+      border-radius: 24px;
+      font-size: 16px;
+      font-weight: 590;
+    }
+    
+    /* Categories */
+    .categories-section {
+      padding: 16px;
+    }
+    
+    .section-title {
+      font-size: 20px;
+      font-weight: 650;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+    
+    .categories-container {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    
+    .categories-container::-webkit-scrollbar {
+      display: none;
+    }
+    
+    .category-card {
+      min-width: 96px;
+      padding: 16px;
+      background-color: var(--surface-white);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .category-card.active {
+      border: 2px solid var(--brand-primary);
+    }
+    
+    .category-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+    
+    .category-name {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    
+    /* Category Tabs */
+    .category-tabs {
+      padding: 0 16px 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    
+    .category-tabs::-webkit-scrollbar {
+      display: none;
+    }
+    
+    .category-tab {
+      padding: 8px 20px;
+      border-radius: 50px;
+      background-color: var(--surface-white);
+      border: none;
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--primary);
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    
+    .category-tab.active {
+      background-color: var(--brand-primary-light);
+      color: var(--brand-primary);
+      font-weight: 590;
+    }
+    
+    /* Popular Products */
+    .popular-section {
+      padding: 16px;
+      padding-bottom: 80px;
+    }
+    
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    
+    .product-card {
+      background-color: var(--surface-white);
+      border-radius: 0 0 8px 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    }
+    
+    .product-image {
+      width: 100%;
+      height: 117px;
+      background-size: cover;
+      background-position: center;
+    }
+    
+    .product-info {
+      padding: 16px;
+    }
+    
+    .product-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    
+    .product-price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .product-price {
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    
+    .add-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background-color: var(--brand-primary);
+      border: none;
+      color: var(--invert);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+    }
+    
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 375px;
+      background-color: var(--surface-white);
+      border-top: 1px solid var(--surface-dark);
+      padding: 12px 16px 16px;
+      z-index: 100;
+    }
+    
+    .nav-items {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .nav-item {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 4px 16px;
+      border-radius: 16px;
+      transition: all 0.2s;
+    }
+    
+    .nav-item.active {
+      background-color: var(--brand-primary-light);
+    }
+    
+    .nav-icon {
+      width: 32px;
+      height: 16px;
+    }
+    
+    .nav-item.active .nav-icon {
+      filter: invert(50%) sepia(90%) saturate(500%) hue-rotate(30deg) brightness(100%) contrast(100%);
+    }
+    
+    .nav-label {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    
+    .nav-item.active .nav-label {
+      color: var(--brand-primary);
+    }
+    
+    /* Empty State */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 20px;
+      text-align: center;
+    }
+    
+    .empty-icon {
+      font-size: 64px;
+      margin-bottom: 20px;
+    }
+    
+    .empty-title {
+      font-size: 24px;
+      font-weight: 650;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    
+    .empty-text {
+      font-size: 16px;
+      color: var(--secondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="page-container">
+    <!-- Home Page -->
+    <div id="page-home" class="page active">
+      <header class="header">
+        <div class="header-top">
+          <div>
+            <h1 class="header-title">Hey, Kev!</h1>
+          </div>
+          <div class="avatar">K</div>
+        </div>
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 3C6.13401 3 3 6.13401 3 10C3 13.866 6.13401 17 10 17C13.866 17 17 13.866 17 10C17 6.13401 13.866 3 10 3ZM10 15C7.23858 15 5 12.7614 5 10C5 7.23858 7.23858 5 10 5C12.7614 5 15 7.23858 15 10C15 12.7614 12.7614 15 10 15Z" fill="#757575"/>
+            <path d="M17 17L13.5 13.5" stroke="#757575" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input type="text" class="search-input" placeholder="Search" />
+        </div>
+        <div class="banner">
+          <div class="banner-content">
+            <h2 class="banner-title">Everyday<br/>Low Price</h2>
+            <button class="banner-btn">Get 20% off</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="categories-section">
+        <h2 class="section-title">Categories</h2>
+        <div class="categories-container">
+          <div class="category-card active" onclick="setActiveCategory(this)">
+            <div class="category-icon" style="background-color: #FFEBEE;">🍒</div>
+            <span class="category-name">Fruits</span>
+          </div>
+          <div class="category-card" onclick="setActiveCategory(this)">
+            <div class="category-icon" style="background-color: #FFF3E0;">🦀</div>
+            <span class="category-name">Seafood</span>
+          </div>
+          <div class="category-card" onclick="setActiveCategory(this)">
+            <div class="category-icon" style="background-color: #FFEBEE;">🥩</div>
+            <span class="category-name">Meat</span>
+          </div>
+          <div class="category-card" onclick="setActiveCategory(this)">
+            <div class="category-icon" style="background-color: #FFFDE7;">🍞</div>
+            <span class="category-name">Bakery</span>
+          </div>
+          <div class="category-card" onclick="setActiveCategory(this)">
+            <div class="category-icon" style="background-color: #E8F5E9;">🥜</div>
+            <span class="category-name">Nuts</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="popular-section">
+        <h2 class="section-title">Popular</h2>
+        <div class="products-grid">
+          <div class="product-card">
+            <div class="product-image" style="background-image: url('./assets/kiwi-7590dc-aC6NQweq.png');"></div>
+            <div class="product-info">
+              <h3 class="product-name">Avocado</h3>
+              <div class="product-price-row">
+                <span class="product-price">$2.5 / ea</span>
+                <button class="add-btn" onclick="addToCart()">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-image" style="background-image: url('./assets/bananas-52311d-BOkh9xzT.png');"></div>
+            <div class="product-info">
+              <h3 class="product-name">Wholemeal Bread</h3>
+              <div class="product-price-row">
+                <span class="product-price">$2.50 / ea</span>
+                <button class="add-btn" onclick="addToCart()">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-image" style="background-image: url('./assets/oranges-329941-DSN6OpAl.png');"></div>
+            <div class="product-info">
+              <h3 class="product-name">Fresh Milk</h3>
+              <div class="product-price-row">
+                <span class="product-price">$3.99 / lt</span>
+                <button class="add-btn" onclick="addToCart()">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-image" style="background-image: url('./assets/strawberries-271c29-C8p5DiCn.png');"></div>
+            <div class="product-info">
+              <h3 class="product-name">Eggs</h3>
+              <div class="product-price-row">
+                <span class="product-price">$4.20 / dz</span>
+                <button class="add-btn" onclick="addToCart()">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Products Page -->
+    <div id="page-products" class="page">
+      <header class="header">
+        <div class="header-top">
+          <h1 class="header-title">Products</h1>
+          <div class="shopping-bag">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 2L3 6v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6l-3-4H6zm3 2h6l2 4h2v10H5V8h2l2-4z" fill="#FF820C"/>
+            </svg>
+          </div>
+        </div>
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 3C6.13401 3 3 6.13401 3 10C3 13.866 6.13401 17 10 17C13.866 17 17 13.866 17 10C17 6.13401 13.866 3 10 3ZM10 15C7.23858 15 5 12.7614 5 10C5 7.23858 7.23858 5 10 5C12.7614 5 15 7.23858 15 10C15 12.7614 12.7614 15 10 15Z" fill="#757575"/>
+            <path d="M17 17L13.5 13.5" stroke="#757575" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input type="text" class="search-input" placeholder="Search" />
+        </div>
+      </header>
+
+      <div class="category-tabs">
+        <button class="category-tab active" onclick="setActiveTab(this)">Fruits</button>
+        <button class="category-tab" onclick="setActiveTab(this)">Vegies</button>
+        <button class="category-tab" onclick="setActiveTab(this)">Bakery</button>
+        <button class="category-tab" onclick="setActiveTab(this)">Seafood</button>
+        <button class="category-tab" onclick="setActiveTab(this)">Nuts</button>
+      </div>
+
+      <section class="popular-section">
+        <div class="products-grid">
+          <div class="product-card">
+            <div class="product-image" style="background-image: url('./assets/bananas-52311d-BOkh9xzT.png');"></div>
+            <div class="product-info">
+              <h3 class="product-name">Bananas</h3>
+              <div class="product-price-row">
+                <span class="product-price">$3.55 / kg</span>
+                <button class="add-btn" onclick="addToCart()">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-image" style="background-image: url('./assets/oranges-329941-DSN6OpAl.png');"></div>
+            <div class="product-info">
+              <h3 class="product-name">Oranges</h3>
+              <div class="product-price-row">
+                <span class="product-price">$3.95 / kg</span>
+                <button class="add-btn" onclick="addToCart()">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-image" style="background-image: url('./assets/kiwi-7590dc-aC6NQweq.png');"></div>
+            <div class="product-info">
+              <h3 class="product-name">Kiwi Fruit</h3>
+              <div class="product-price-row">
+                <span class="product-price">$2.25 / ea</span>
+                <button class="add-btn" onclick="addToCart()">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-image" style="background-image: url('./assets/strawberries-271c29-C8p5DiCn.png');"></div>
+            <div class="product-info">
+              <h3 class="product-name">Strawberries</h3>
+              <div class="product-price-row">
+                <span class="product-price">$15.90 / kg</span>
+                <button class="add-btn" onclick="addToCart()">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-image" style="background-image: url('./assets/watermelon-3a86ab-BbL4jnor.png');"></div>
+            <div class="product-info">
+              <h3 class="product-name">Watermelons</h3>
+              <div class="product-price-row">
+                <span class="product-price">$6.35 / ea</span>
+                <button class="add-btn" onclick="addToCart()">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="product-card">
+            <div class="product-image" style="background-image: url('./assets/mangos-2f4169-Cluw9gYr.png');"></div>
+            <div class="product-info">
+              <h3 class="product-name">Mangos</h3>
+              <div class="product-price-row">
+                <span class="product-price">$15.90 / kg</span>
+                <button class="add-btn" onclick="addToCart()">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Special Page -->
+    <div id="page-special" class="page">
+      <div class="empty-state">
+        <div class="empty-icon">🎁</div>
+        <h2 class="empty-title">Special Offers</h2>
+        <p class="empty-text">Check back for exclusive deals!</p>
+      </div>
+    </div>
+
+    <!-- More Page -->
+    <div id="page-more" class="page">
+      <div class="empty-state">
+        <div class="empty-icon">⚙️</div>
+        <h2 class="empty-title">More Options</h2>
+        <p class="empty-text">Additional features coming soon!</p>
+      </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <div class="nav-items">
+        <div class="nav-item active" onclick="switchPage('home')">
+          <svg class="nav-icon" viewBox="0 0 64 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M29.625 24.3333V16H34.625V24.3333M24.625 13.5L32.125 7.66663L39.625 13.5V22.6666C39.625 23.1087 39.4494 23.5326 39.1368 23.8451C38.8243 24.1577 38.4004 24.3333 37.9583 24.3333H26.2917C25.8496 24.3333 25.4257 24.1577 25.1132 23.8451C24.8006 23.5326 24.625 23.1087 24.625 22.6666V13.5Z" stroke="#494949" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="nav-label">Home</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('products')">
+          <svg class="nav-icon" viewBox="0 0 64 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="64" height="32" rx="16" fill="#FF820C" fill-opacity="0.2"/>
+            <path d="M35.6489 7.51122C34.2638 7.27608 33.1521 7.6177 32.375 8.54649" stroke="#FF820C" stroke-width="2" stroke-linecap="round"/>
+            <path d="M37.6367 12.1711C35.7258 10.4735 33.6556 12.1711 32.3817 12.1711C31.1078 12.1711 29.0242 10.4736 27.1133 12.1711C24.7246 14.2931 25.2024 17.7208 26.1578 20.1693C27.1133 22.6177 28.7057 24.25 29.6612 24.25C30.4255 24.25 31.7448 23.597 32.3817 23.597C33.0187 23.597 34.3245 24.2499 35.0888 24.2499C36.0443 24.2499 37.6367 22.6177 38.5922 20.1692C39.5476 17.7208 40.0254 14.2931 37.6367 12.1711Z" stroke="#FF820C" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="nav-label">Products</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('special')">
+          <svg class="nav-icon" viewBox="0 0 64 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="64" height="32" rx="16" fill="none"/>
+            <path d="M32 16L40 10V22L32 16Z" stroke="#494949" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M24 10V22" stroke="#494949" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="nav-label">Special</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('more')">
+          <svg class="nav-icon" viewBox="0 0 64 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 16C18 16 24 10 32 10C40 10 46 16 46 16" stroke="#494949" stroke-width="2" stroke-linecap="round"/>
+            <path d="M18 16C18 16 24 22 32 22C40 22 46 16 46 16" stroke="#494949" stroke-width="2" stroke-linecap="round"/>
+            <path d="M18 16C18 16 24 28 32 28C40 28 46 16 46 16" stroke="#494949" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span class="nav-label">More</span>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <script>
+    function switchPage(pageId) {
+      document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+      
+      document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+    }
+
+    function setActiveCategory(card) {
+      document.querySelectorAll('.category-card').forEach(c => c.classList.remove('active'));
+      card.classList.add('active');
+    }
+
+    function setActiveTab(tab) {
+      document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    }
+
+    function addToCart() {
+      alert('Added to cart!');
+    }
+  </script>
+</body>
+</html>

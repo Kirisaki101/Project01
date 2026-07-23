@@ -1,0 +1,146 @@
+[
+  {
+    "id": 1,
+    "source": "The model exhibits hallucination when asked about recent events.",
+    "old": {
+      "success": true,
+      "result": "该模型在被问及近期事件时表现出幻觉。"
+    },
+    "new": {
+      "success": true,
+      "result": "模型在被问及近期事件时表现出幻觉。"
+    }
+  },
+  {
+    "id": 2,
+    "source": "We need to refactor this legacy code without breaking existing APIs.",
+    "old": {
+      "success": true,
+      "result": "我们需要重构这段遗留代码，同时不破坏现有的API。"
+    },
+    "new": {
+      "success": true,
+      "result": "我们需要重构这段遗留代码，同时不破坏现有的API。"
+    }
+  },
+  {
+    "id": 3,
+    "source": "The board is cautiously optimistic about the Q3 guidance.",
+    "old": {
+      "success": true,
+      "result": "董事会对第三季度的指导方针持谨慎乐观态度。"
+    },
+    "new": {
+      "success": true,
+      "result": "董事会对第三季度的指导方针持谨慎乐观态度。"
+    }
+  },
+  {
+    "id": 4,
+    "source": "The new feature is still behind a feature flag.",
+    "old": {
+      "success": true,
+      "result": "新功能仍然在特性标志后面。"
+    },
+    "new": {
+      "success": true,
+      "result": "新功能仍然处于特性标志后面。"
+    }
+  },
+  {
+    "id": 5,
+    "source": "This is not a bug; it's a feature.",
+    "old": {
+      "success": true,
+      "result": "这不是一个错误；这是一个特性。"
+    },
+    "new": {
+      "success": true,
+      "result": "这不是一个错误；这是一个特性。"
+    }
+  },
+  {
+    "id": 6,
+    "source": "The deadline has been moved up by two weeks.",
+    "old": {
+      "success": true,
+      "result": "截止日期已经提前了两周。"
+    },
+    "new": {
+      "success": true,
+      "result": "截止日期提前了两周。"
+    }
+  },
+  {
+    "id": 7,
+    "source": "We should double down on our core competency.",
+    "old": {
+      "success": true,
+      "result": "我们应该加倍努力提升我们的核心能力。"
+    },
+    "new": {
+      "success": true,
+      "result": "我们应该加倍投入我们的核心能力。"
+    }
+  },
+  {
+    "id": 8,
+    "source": "The customer churn rate spiked after the pricing change.",
+    "old": {
+      "success": true,
+      "result": "在价格变动之后，客户流失率急剧上升。"
+    },
+    "new": {
+      "success": true,
+      "result": "价格变动后，客户流失率激增。"
+    }
+  },
+  {
+    "id": 9,
+    "source": "This solution is a band-aid, not a cure.",
+    "old": {
+      "success": true,
+      "result": "这个解决方案只是权宜之计，并非长久之策。"
+    },
+    "new": {
+      "success": true,
+      "result": "这个解决方案是权宜之计，而非根本解决之道。"
+    }
+  },
+  {
+    "id": 10,
+    "source": "The documentation is a work in progress.",
+    "old": {
+      "success": true,
+      "result": "这份文档是一个进行中的工作。"
+    },
+    "new": {
+      "success": true,
+      "result": "该文档是一个进行中的工作。"
+    }
+  },
+  {
+    "id": 11,
+    "source": "Let's table this discussion and circle back next week.",
+    "old": {
+      "success": true,
+      "result": "我们先搁置这次讨论，下周再继续。"
+    },
+    "new": {
+      "success": true,
+      "result": "我们先将这个讨论搁置，下周再继续。"
+    }
+  },
+  {
+    "id": 12,
+    "source": "We are operating on a shoestring budget.",
+    "old": {
+      "success": true,
+      "result": "我们正在用微薄的预算运作。"
+    },
+    "new": {
+      "success": true,
+      "result": "我们正在用微薄的预算运营。"
+    }
+  }
+]
